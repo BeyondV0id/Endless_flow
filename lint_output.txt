@@ -1,0 +1,50 @@
+
+> endless_flow@0.1.0 lint
+> eslint
+
+
+D:\projects\endless_flow\components\FloatingElement.tsx
+  20:21  error  Error: Cannot call impure function during render
+
+`Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+D:\projects\endless_flow\components\FloatingElement.tsx:20:21
+  18 |   const idRef = useRef<string>('');
+  19 |   if (idRef.current === '') 
+> 20 |     idRef.current = Math.random().toString(36).substring(7)
+     |                     ^^^^^^^^^^^^^ Cannot call impure function
+  21 |
+  22 |   const context = useContext(FloatingContext);
+  23 |  react-hooks/purity
+
+D:\projects\endless_flow\components\InfiniteCanvas.tsx
+  74:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+D:\projects\endless_flow\components\InfiniteCanvas.tsx:74:5
+  72 |   useEffect(()=>{
+  73 |     window.addEventListener('resize',handleResize);
+> 74 |     handleResize();
+     |     ^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  75 |
+  76 |     //wheel
+  77 |     const container = containerRef.current;  react-hooks/set-state-in-effect
+
+D:\projects\endless_flow\lib\imageService.tsx
+  16:39  warning  'x' is defined but never used  @typescript-eslint/no-unused-vars
+  16:50  warning  'y' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\projects\endless_flow\lib\random.ts
+  15:37  warning  'x' is defined but never used  @typescript-eslint/no-unused-vars
+  15:48  warning  'y' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\projects\endless_flow\public\assets\index.tsx
+  39:17  error  Parsing error: ',' expected
+
+Γ£û 7 problems (3 errors, 4 warnings)
+
